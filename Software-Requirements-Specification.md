@@ -2,14 +2,29 @@
 
 ## Introduction
 
-***
+This is a software requirements specification for the program `Traffic Flow Ninja`
 
-## Overall Description
+This is a command line application for accessing the expected flow information for an arbitrary part of the road.
 
 ## System Features
 
+### Traffic flow prediction
+
+The program has to be able to create a prediction of the flow for any part of the road supported by the data gathering modules
+
 ## Nonfunctional Requirements
+
+### easy Road Geometry Module substitution
+
+The module responsible for getting the road's geometry should be trivially replaceable 
+
+### easy Road Mean Velocity Module substitution
+
+The module responsible for getting the road's mean velocity should be trivially replaceable 
 
 ***
 
 ## Glossary
+
++ *Road Mean Velocity Module* the module responsible for resolving the specified road's current mean velocity
++ *Road Geometry Module* the module responsible for resolving the specified road's geometry
