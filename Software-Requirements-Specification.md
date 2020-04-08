@@ -10,7 +10,7 @@ This is a command line application for accessing the expected flow information f
 
 ### Traffic flow prediction
 
-The program has to be able to create a prediction of the flow for any part of the road supported by the data gathering modules
+The program has to be able to create a prediction of the flow for any part of the road supported by the data gathering modules. The flow will be expressed in cars/24h, depending on road geometry and average speed in selected part of the road. 
 
 ## Nonfunctional Requirements
 
