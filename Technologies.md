@@ -1,7 +1,35 @@
 # Technologies:
 ## TomTom:
 
+### Example code:
+    def maxspeed(coordinates, radius):
+        lat, lon = coordinates
+        api = overpy.Overpass()
+
+        # fetch all ways and nodes
+        result = api.query("""
+                way(around:""" + str(radius) + """,""" + str(lat) + """,""" + str(lon) + """) ["maxspeed"];
+                    (._;>;);
+                        out body;
+                            """)
+        results_list = []
+        for way in result.ways:
+            road = {}
+            road["name"] = way.tags.get("name", "n/a")
+            road["speed_limit"] = way.tags.get("maxspeed", "n/a")
+            nodes = []
+            for node in way.nodes:
+                nodes.append((node.lat, node.lon))
+            road["nodes"] = nodes
+            results_list.append(road)
+
+        data = json.dumps(result.ways[0].tags, default=lambda o: o.__dict__)
+        with open('data.txt', 'w') as outfile:
+            outfile.write(str(data))
+
+        return results_list
 	{
+### Example json:
 	"flowSegmentData": {
 		"frc": "FRC3",
 		"currentSpeed": 74,
