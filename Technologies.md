@@ -1,5 +1,5 @@
-##Technologies:
-TomTom:
+# Technologies:
+## TomTom:
 
 	{
 	"flowSegmentData": {
@@ -47,7 +47,7 @@ TomTom:
 		roadClosure:
 			This indicates if the road is closed to traffic or not.
 			
-OpenStreetMaps api (overpass-api):
+## OpenStreetMaps api (overpass-api):
 	
 	{
 	"cycleway": "track", 
