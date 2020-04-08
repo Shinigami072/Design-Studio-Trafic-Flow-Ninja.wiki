@@ -2,33 +2,25 @@
 ## TomTom:
 
 ### Example code:
-    def maxspeed(coordinates, radius):
+    def tomtom(coordinates):
+
+        # URL to the tomtom api
+        apiURL = "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10"
+        # apiKey
+        apiKey = "4PUqim975O4HaVk292zznuwhgHboq7k4 "
+
+        # [coordinates]
         lat, lon = coordinates
-        api = overpy.Overpass()
 
-        # fetch all ways and nodes
-        result = api.query("""
-                way(around:""" + str(radius) + """,""" + str(lat) + """,""" + str(lon) + """) ["maxspeed"];
-                    (._;>;);
-                        out body;
-                            """)
-        results_list = []
-        for way in result.ways:
-            road = {}
-            road["name"] = way.tags.get("name", "n/a")
-            road["speed_limit"] = way.tags.get("maxspeed", "n/a")
-            nodes = []
-            for node in way.nodes:
-                nodes.append((node.lat, node.lon))
-            road["nodes"] = nodes
-            results_list.append(road)
+        tomtomURL = "%s/json?point=%s%%2C%s&unit=KMPH&key=%s" % (apiURL, lat, lon, apiKey)
 
-        data = json.dumps(result.ways[0].tags, default=lambda o: o.__dict__)
-        with open('data.txt', 'w') as outfile:
-            outfile.write(str(data))
+        getData = urlopen(tomtomURL).read()
+        jsonTomTomString = json.loads(getData)
 
-        return results_list
-	{
+        result = jsonTomTomString['flowSegmentData']
+
+        return result
+
 ### Example json:
 	"flowSegmentData": {
 		"frc": "FRC3",
@@ -76,7 +68,41 @@
 			This indicates if the road is closed to traffic or not.
 			
 ## OpenStreetMaps api (overpass-api):
-	
+### Example code:
+    def maxspeed(coordinates, radius):
+        lat, lon = coordinates
+        api = overpy.Overpass()
+
+        # fetch all ways and nodes
+        result = api.query("""
+                way(around:""" + str(radius) + """,""" + str(lat) + """,""" + str(lon) + """) ["maxspeed"];
+                    (._;>;);
+                        out body;
+                            """)
+        results_list = []
+        for way in result.ways:
+            road = {}
+            road["name"] = way.tags.get("name", "n/a")
+            road["speed_limit"] = way.tags.get("maxspeed", "n/a")
+            nodes = []
+            for node in way.nodes:
+                nodes.append((node.lat, node.lon))
+            road["nodes"] = nodes
+            results_list.append(road)
+
+        data = json.dumps(result.ways[0].tags, default=lambda o: o.__dict__)
+        with open('data.txt', 'w') as outfile:
+            outfile.write(str(data))
+
+        return results_list
+    intersection = helper.get_intersection(
+        "Straße der Nationen",
+        "Carolastraße",
+        "3600062594"
+    )
+### Example json:
+
+	{
 	{
 	"cycleway": "track", 
 	"highway": "secondary", 
