@@ -1,5 +1,6 @@
 # Technologies:
-## TomTom:
+## Pyhon
+## TomTom api:
 
 ### Example code:
     def tomtom(coordinates):
@@ -47,7 +48,7 @@
 	}
 	}
 
-	Useful data:
+	### Useful data:
 		frc:
 			Functional Road Class. This indicates the road type:
 	
@@ -119,7 +120,7 @@
 	"tiger:name_type": "St"
 	}
 
-	Useful data:
+	### Useful data:
 		https://taginfo.openstreetmap.org/tags
 		way.tags.highway:road_type
 		https://wiki.openstreetmap.org/wiki/Key:highway
