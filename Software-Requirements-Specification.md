@@ -15,7 +15,7 @@ The program has to be able to create a prediction of the flow for any part of th
 ### User Interface
 
 User interface will be console aplication.
-Examined part of road will be selected by road name and gps coordinates, which will be provided by client.
+Examined part of road will be selected by road name and gps coordinates, which will be provided by user.
 
 
 ## Nonfunctional Requirements
