@@ -12,6 +12,12 @@ This is a command line application for accessing the expected flow information f
 
 The program has to be able to create a prediction of the flow for any part of the road supported by the data gathering modules. The flow will be expressed in cars/24h, depending on road geometry and average speed in selected part of the road. 
 
+### User Interface
+
+User interface will be console aplication.
+Examined part of road will be selected by road name and gps coordinates, which will be provided by client.
+
+
 ## Nonfunctional Requirements
 
 ### easy Road Geometry Module substitution
