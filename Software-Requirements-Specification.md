@@ -14,9 +14,15 @@ The program has to be able to create a prediction of the flow for any part of th
 
 ### User Interface
 
-User interface will be console aplication.
-Examined part of road will be selected by road name and gps coordinates, which will be provided by user.
+* User interface will be console aplication.
+* Examined part of road will be selected by road name and gps coordinates, which will be provided by user.
+* Product manual as help option for client.
 
+## System Requirements
+
+### Python 3
+* If possible, newest version of python 3.
+* Pipenv version 2018.11.26
 
 ## Nonfunctional Requirements
 
